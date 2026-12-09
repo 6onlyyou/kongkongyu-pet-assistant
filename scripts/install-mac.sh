@@ -12,10 +12,10 @@ website='https://www.konkonyu.com/'
 requirement='identifier "com.konkonyu.petsjicwu.macos" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] and certificate leaf[field.1.2.840.113635.100.6.1.13] and certificate leaf[subject.OU] = "TDY9DZB5HZ"'
 script_dir=$(cd "$(dirname "$0")" && pwd -P)
 work='' mount='' stage=''
-install_only=0 provided=0 code=''
+install_only=0 provided=0 code='' invite_args=()
 
 die() { printf '%s\n' "$*" >&2; exit 1; }
-usage() { printf '%s\n' '用法: bash scripts/install-mac.sh [--claim-code 活动码 | --install-only]'; }
+usage() { printf '%s\n' '用法: bash scripts/install-mac.sh [--claim-code 活动码 [--invite-code 好友邀请码] | --install-only]'; }
 cleanup() {
     if [[ -n $stage ]]; then rm -rf -- "$stage"; fi
     if [[ -n $mount ]] && ! hdiutil detach "$mount" >/dev/null; then
@@ -155,6 +155,8 @@ case "$#" in
         --help|-h) usage; exit 0 ;;
         *) usage >&2; exit 2 ;;
     esac ;;
+    4) [[ $1 == --claim-code && $3 == --invite-code && $4 =~ ^[a-zA-Z0-9]{1,16}$ ]] || { usage >&2; exit 2; }
+       provided=1; code=$2; invite_args=("--invite-code=$4"); minimum='1.1.11' ;;
     2) [[ $1 == --claim-code ]] || { usage >&2; exit 2; }; provided=1; code=$2 ;;
     *) usage >&2; exit 2 ;;
 esac
@@ -184,6 +186,6 @@ fi
 # A user may have opened another copy while the private code prompt was waiting.
 running_check
 if [[ -n $running && $running != "$client" ]]; then usable_running_app; fi
-open -n -a "$client" --args "--claim-pet=$code" || die '未能唤起官方客户端，请在客户端输入领取码。'
+open -n -a "$client" --args "--claim-pet=$code" ${invite_args[@]+"${invite_args[@]}"} || die '未能唤起官方客户端，请在客户端输入领取码。'
 unset code
 printf '%s\n' '已将领取请求交给客户端。请在空鱼窗口查看领取结果。'

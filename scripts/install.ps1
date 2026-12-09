@@ -4,6 +4,11 @@ param(
     [Parameter(ParameterSetName = 'Claim')]
     [string]$ClaimCode,
 
+    [Parameter(ParameterSetName = 'Claim')]
+    [ValidatePattern('^[a-zA-Z0-9]{1,16}$')]
+    [ValidateNotNullOrEmpty()]
+    [string]$InviteCode,
+
     [Parameter(Mandatory = $true, ParameterSetName = 'Install')]
     [switch]$InstallOnly
 )
@@ -11,6 +16,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2.0
 $minimumVersion = [version]'1.1.41'
+if ($PSBoundParameters.ContainsKey('InviteCode')) { $minimumVersion = [version]'1.1.42' }
 $website = 'https://www.konkonyu.com/'
 
 function Get-InstalledClient {
@@ -127,7 +133,9 @@ if (-not $PSBoundParameters.ContainsKey('ClaimCode')) {
     Assert-ClaimCode $ClaimCode
 }
 try {
-    Start-Process -FilePath $client.Path -ArgumentList "--claim-pet=$ClaimCode"
+    $launchArgs = @("--claim-pet=$ClaimCode")
+    if ($PSBoundParameters.ContainsKey('InviteCode')) { $launchArgs += "--invite-code=$InviteCode" }
+    Start-Process -FilePath $client.Path -ArgumentList $launchArgs
 } catch {
     throw '未能打开官方客户端，请从桌面快捷方式打开空鱼桌面宠物并在客户端输入领取码。'
 } finally {

@@ -2,9 +2,11 @@
 
 把这句话发给能操作本机的 AI 助手：
 
-> 帮我用 GitHub 上的 6onlyyou/kongkongyu-pet-assistant 安装空鱼桌面宠物，把视频同款 LIN27 接到我的电脑桌面。
+> 帮我用 GitHub 上的 6onlyyou/kongkongyu-pet-assistant 安装空鱼桌面宠物，用宠物领取码 LIN27 把同款接到我的桌面，再用好友邀请码 FISH88 绑定邀请人。
 
-`LIN27` 是示例。推广者把它换成自己活动的公开领取码，就可以把整句话贴在视频、简介或评论区。Windows 和 Mac 共用同一句话、同一个仓库。
+`LIN27` 和 `FISH88` 均为示例。推广者分别换成该宠物可公开分享的兑换码和自己账号的邀请码，就可以把整句话贴在视频、简介或评论区。Windows 和 Mac 共用同一句话、同一个仓库。
+
+双码推广需要 Windows 1.1.42 或 macOS 1.1.11 以上；对应安装包上架前，新安装请等待发布。
 
 助手会优先打开本机已安装的兼容客户端（Windows 1.1.41+，macOS 1.1.10+），首次使用时安装官方客户端。账号、激活、会员、支付和宠物资源下载都由空鱼处理。自动安装需要能在这台电脑运行程序的 AI 助手，使用网页聊天的用户也可以按下方方式运行。
 
@@ -16,6 +18,7 @@
 
 | 操作 | Windows PowerShell | macOS 终端 |
 | --- | --- | --- |
+| 领取并绑定邀请人 | `.\scripts\install.ps1 -ClaimCode LIN27 -InviteCode FISH88` | `bash scripts/install-mac.sh --claim-code LIN27 --invite-code FISH88` |
 | 在本机隐藏输入领取码 | `.\scripts\install.ps1` | `bash scripts/install-mac.sh` |
 | 使用公开活动码 | `.\scripts\install.ps1 -ClaimCode 'LIN27'` | `bash scripts/install-mac.sh --claim-code 'LIN27'` |
 | 仅安装或检查 | `.\scripts\install.ps1 -InstallOnly` | `bash scripts/install-mac.sh --install-only` |

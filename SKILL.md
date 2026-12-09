@@ -1,6 +1,6 @@
 ---
 name: kongkongyu-pet-assistant
-description: 在 64 位 Windows 或 macOS 上安装或打开空鱼桌面宠物官方客户端，并把用户提供的领取码交给客户端兑换。适用于用户要求安装空鱼、用活动码接回指定宠物或仅安装客户端。
+description: 在 64 位 Windows 或 macOS 上安装或打开空鱼桌面宠物官方客户端，并把用户提供的领取码交给客户端兑换，并按用户提供的好友邀请码绑定邀请人。适用于用户要求安装空鱼、用活动码接回指定宠物或仅安装客户端。
 ---
 
 # 空鱼桌面宠物领取助手
@@ -9,11 +9,12 @@ description: 在 64 位 Windows 或 macOS 上安装或打开空鱼桌面宠物�
 
 | 用户意图 | 64 位 Windows | macOS |
 | --- | --- | --- |
+| 领取并绑定邀请人 | `.\scripts\install.ps1 -ClaimCode LIN27 -InviteCode FISH88` | `bash scripts/install-mac.sh --claim-code LIN27 --invite-code FISH88` |
 | 仅安装 | `.\scripts\install.ps1 -InstallOnly` | `bash scripts/install-mac.sh --install-only` |
 | 使用公开活动码 | `.\scripts\install.ps1 -ClaimCode 'LIN27'` | `bash scripts/install-mac.sh --claim-code 'LIN27'` |
 | 在本机隐藏输入 | `.\scripts\install.ps1` | `bash scripts/install-mac.sh` |
 
-`LIN27` 仅为示例。对于字母、数字、下划线和连字符组成的公开码，可以替换示例；其他输入通过工具的独立参数传递，避免拼接可执行文本。买家专属码由用户主动提供并要求领取时可通过独立参数传递；如果执行工具会回显或记录命令，使用本机隐藏输入。
+`LIN27` 是宠物兑换码示例，`FISH88` 是独立的好友邀请码示例。仅传用户提供的值。对于字母、数字、下划线和连字符组成的公开码，可以替换示例；其他输入通过工具的独立参数传递，避免拼接可执行文本。买家专属码由用户主动提供并要求领取时可通过独立参数传递；如果执行工具会回显或记录命令，使用本机隐藏输入。
 
 本机输入需要用户能操作的 PowerShell 或终端。在 Windows 后台终端可从技能根目录打开可见窗口：
 
