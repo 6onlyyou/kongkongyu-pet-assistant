@@ -1,5 +1,10 @@
 {
   "version": "1.1.41",
   "url": "https://qiniu.konkonyu.com/windowspet.exe",
-  "sha256": "303bef737bec5096dcce0566566c2e01156aef90ce9516a9e37a6a6d5e84610d"
+  "sha256": "303bef737bec5096dcce0566566c2e01156aef90ce9516a9e37a6a6d5e84610d",
+  "macos": {
+    "version": "1.1.10",
+    "url": "https://qiniu.konkonyu.com/macpet.dmg",
+    "sha256": "c568609a6735092b22250aa63459e1aa33ba3518ba22e726e4084ac68ad967b2"
+  }
 }
