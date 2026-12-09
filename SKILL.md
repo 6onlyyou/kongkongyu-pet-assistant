@@ -5,10 +5,13 @@ description: 在 64 位 Windows 或 macOS 上安装或打开空鱼桌面宠物�
 
 # 空鱼桌面宠物领取助手
 
+若用户发来本仓库地址或仓库全名并带有 `#LIN27.FISH88` 形式的后缀，从用户原消息读取井号后的完整口令。克隆固定仓库时去掉后缀。向用户简述本次会领取宠物并绑定分享者，按下表将口令作为单个参数交给脚本。仅打开 GitHub 页面不会执行安装。
+
 在用户希望安装的那台电脑上，从技能目录运行对应平台的脚本。保留 `scripts/` 与根目录 `release.json` 的位置关系。脚本负责检查已装版本、校验官方安装包并唤起客户端。
 
 | 用户意图 | 64 位 Windows | macOS |
 | --- | --- | --- |
+| 仓库推广口令 | `.\scripts\install.ps1 -Share LIN27.FISH88` | `bash scripts/install-mac.sh --share LIN27.FISH88` |
 | 领取并绑定邀请人 | `.\scripts\install.ps1 -ClaimCode LIN27 -InviteCode FISH88` | `bash scripts/install-mac.sh --claim-code LIN27 --invite-code FISH88` |
 | 仅安装 | `.\scripts\install.ps1 -InstallOnly` | `bash scripts/install-mac.sh --install-only` |
 | 使用公开活动码 | `.\scripts\install.ps1 -ClaimCode 'LIN27'` | `bash scripts/install-mac.sh --claim-code 'LIN27'` |

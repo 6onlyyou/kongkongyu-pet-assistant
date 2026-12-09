@@ -15,7 +15,7 @@ work='' mount='' stage=''
 install_only=0 provided=0 code='' invite_args=()
 
 die() { printf '%s\n' "$*" >&2; exit 1; }
-usage() { printf '%s\n' '用法: bash scripts/install-mac.sh [--claim-code 活动码 [--invite-code 好友邀请码] | --install-only]'; }
+usage() { printf '%s\n' '用法: bash scripts/install-mac.sh [--share 桌宠分享口令 | --claim-code 活动码 [--invite-code 好友邀请码] | --install-only]'; }
 cleanup() {
     if [[ -n $stage ]]; then rm -rf -- "$stage"; fi
     if [[ -n $mount ]] && ! hdiutil detach "$mount" >/dev/null; then
@@ -157,7 +157,14 @@ case "$#" in
     esac ;;
     4) [[ $1 == --claim-code && $3 == --invite-code && $4 =~ ^[a-zA-Z0-9]{1,16}$ ]] || { usage >&2; exit 2; }
        provided=1; code=$2; invite_args=("--invite-code=$4"); minimum='1.1.11' ;;
-    2) [[ $1 == --claim-code ]] || { usage >&2; exit 2; }; provided=1; code=$2 ;;
+    2) case "$1" in
+           --share)
+               [[ $2 =~ ^([a-zA-Z0-9_-]{1,20})\.([a-zA-Z0-9]{1,16})$ ]] || die '请复制完整的桌宠分享口令。'
+               code=${BASH_REMATCH[1]}; invite_args=("--invite-code=${BASH_REMATCH[2]}"); minimum='1.1.11' ;;
+           --claim-code) code=$2 ;;
+           *) usage >&2; exit 2 ;;
+       esac
+       provided=1 ;;
     *) usage >&2; exit 2 ;;
 esac
 [[ $(uname -s) == Darwin ]] || die "此脚本需要 macOS。$website"

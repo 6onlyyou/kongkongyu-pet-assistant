@@ -9,6 +9,9 @@ param(
     [ValidateNotNullOrEmpty()]
     [string]$InviteCode,
 
+    [Parameter(Mandatory = $true, ParameterSetName = 'Share')]
+    [string]$Share,
+
     [Parameter(Mandatory = $true, ParameterSetName = 'Install')]
     [switch]$InstallOnly
 )
@@ -16,7 +19,16 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 2.0
 $minimumVersion = [version]'1.1.41'
-if ($PSBoundParameters.ContainsKey('InviteCode')) { $minimumVersion = [version]'1.1.42' }
+$hasClaim = $PSBoundParameters.ContainsKey('ClaimCode')
+$hasInvite = $PSBoundParameters.ContainsKey('InviteCode')
+if ($PSCmdlet.ParameterSetName -eq 'Share') {
+    if ($Share -cnotmatch '\A([A-Za-z0-9_-]{1,20})\.([A-Za-z0-9]{1,16})\z') { throw '请复制完整的桌宠分享口令。' }
+    $ClaimCode = $Matches[1]
+    $InviteCode = $Matches[2]
+    $hasClaim = $true
+    $hasInvite = $true
+}
+if ($hasInvite) { $minimumVersion = [version]'1.1.42' }
 $website = 'https://www.konkonyu.com/'
 
 function Get-InstalledClient {
@@ -108,7 +120,7 @@ function Assert-ClaimCode([string]$Value) {
 if ($env:OS -ne 'Windows_NT' -or -not [Environment]::Is64BitOperatingSystem) {
     throw "这个助手适用于 64 位 Windows。其他设备请到官网下载。$website"
 }
-if ($PSBoundParameters.ContainsKey('ClaimCode')) { Assert-ClaimCode $ClaimCode }
+if ($hasClaim) { Assert-ClaimCode $ClaimCode }
 $client = Get-InstalledClient
 if ($null -eq $client -or $client.Version -lt $minimumVersion) {
     Install-OfficialClient
@@ -120,7 +132,7 @@ if ($null -eq $client -or $client.Version -lt $minimumVersion) {
 Write-Host "已确认安装空鱼桌面宠物 $($client.Version)。"
 if ($InstallOnly) { return }
 
-if (-not $PSBoundParameters.ContainsKey('ClaimCode')) {
+if (-not $hasClaim) {
     $secret = Read-Host -Prompt '请在本机输入领取码（输入隐藏）' -AsSecureString
     $buffer = [IntPtr]::Zero
     try {
@@ -134,7 +146,7 @@ if (-not $PSBoundParameters.ContainsKey('ClaimCode')) {
 }
 try {
     $launchArgs = @("--claim-pet=$ClaimCode")
-    if ($PSBoundParameters.ContainsKey('InviteCode')) { $launchArgs += "--invite-code=$InviteCode" }
+    if ($hasInvite) { $launchArgs += "--invite-code=$InviteCode" }
     Start-Process -FilePath $client.Path -ArgumentList $launchArgs
 } catch {
     throw '未能打开官方客户端，请从桌面快捷方式打开空鱼桌面宠物并在客户端输入领取码。'

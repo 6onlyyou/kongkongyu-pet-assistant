@@ -2,9 +2,9 @@
 
 把这句话发给能操作本机的 AI 助手：
 
-> 帮我用 GitHub 上的 6onlyyou/kongkongyu-pet-assistant 安装空鱼桌面宠物，用宠物领取码 LIN27 把同款接到我的桌面，再用好友邀请码 FISH88 绑定邀请人。
+> 帮我安装这个桌宠 https://github.com/6onlyyou/kongkongyu-pet-assistant#LIN27.FISH88
 
-`LIN27` 和 `FISH88` 均为示例。推广者分别换成该宠物可公开分享的兑换码和自己账号的邀请码，就可以把整句话贴在视频、简介或评论区。Windows 和 Mac 共用同一句话、同一个仓库。
+推广者将 `#` 后两段依次换成可公开分享的宠物兑换码和自己的好友邀请码，保留中间的点。AI 从原消息读取后缀，安装并绑定到当前账号。
 
 双码推广需要 Windows 1.1.42 或 macOS 1.1.11 以上；对应安装包上架前，新安装请等待发布。
 
