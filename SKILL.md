@@ -5,27 +5,29 @@ description: 在 64 位 Windows 或 macOS 上安装或打开空鱼桌面宠物�
 
 # 空鱼桌面宠物领取助手
 
-若用户发来本仓库地址或仓库全名并带有 `#LIN27.FISH88` 形式的后缀，从用户原消息读取井号后的完整口令。克隆固定仓库时去掉后缀。向用户简述本次会领取宠物并绑定分享者，按下表将口令作为单个参数交给脚本。仅打开 GitHub 页面不会执行安装。
+从用户原消息读取仓库名后的分享口令，例如 `6onlyyou/kongkongyu-pet-assistant#LIN27.FISH88`。点号前是宠物兑换码（1–20 位英文字母、数字、下划线或连字符），点号后是好友邀请码（1–16 位英文字母或数字）。原样保留宠物码。无后缀且用户只要求安装时仅安装；有后缀但格式无效时提示重新复制。开始双码流程时简短告知会为当前账号领取宠物并绑定分享者。
 
-在用户希望安装的那台电脑上，从技能目录运行对应平台的脚本。保留 `scripts/` 与根目录 `release.json` 的位置关系。脚本负责检查已装版本、校验官方安装包并唤起客户端。
+## Windows 64 位
 
-| 用户意图 | 64 位 Windows | macOS |
-| --- | --- | --- |
-| 仓库推广口令 | `.\scripts\install.ps1 -Share LIN27.FISH88` | `bash scripts/install-mac.sh --share LIN27.FISH88` |
-| 领取并绑定邀请人 | `.\scripts\install.ps1 -ClaimCode LIN27 -InviteCode FISH88` | `bash scripts/install-mac.sh --claim-code LIN27 --invite-code FISH88` |
-| 仅安装 | `.\scripts\install.ps1 -InstallOnly` | `bash scripts/install-mac.sh --install-only` |
-| 使用公开活动码 | `.\scripts\install.ps1 -ClaimCode 'LIN27'` | `bash scripts/install-mac.sh --claim-code 'LIN27'` |
-| 在本机隐藏输入 | `.\scripts\install.ps1` | `bash scripts/install-mac.sh` |
+使用当前 AI 的本机下载、文件检查和启动程序能力，一次完成以下步骤。无需用户打开终端、复制命令、下载仓库或运行 PowerShell 脚本。
 
-`LIN27` 是宠物兑换码示例，`FISH88` 是独立的好友邀请码示例。仅传用户提供的值。对于字母、数字、下划线和连字符组成的公开码，可以替换示例；其他输入通过工具的独立参数传递，避免拼接可执行文本。买家专属码由用户主动提供并要求领取时可通过独立参数传递；如果执行工具会回显或记录命令，使用本机隐藏输入。
+1. 在 HKCU 和 HKLM 的 32 位及 64 位注册表视图中读取 `Software\9aeaf418-e05a-523b-92e9-264b2ef49720` 的 `InstallLocation`（可调用系统自带的 reg.exe）。在该目录核对 `空鱼桌面宠物.exe` 文件存在、产品名为“空鱼桌面宠物”、公司名为“konkonyu”，读取产品版本。双码最低 1.1.42，单宠物码最低 1.1.41。已有兼容版本直接到第 3 步。
+2. 读取本仓库发行清单 `release.json` 顶层的 `url`、`version` 和 `sha256`。下载指定版本的官方 EXE 到本次新建的临时目录，只接受 https://qiniu.konkonyu.com/ 的文件；核对实际下载的完整文件 SHA-256 与清单一致（可使用系统自带 certutil.exe 的 -hashfile 功能）。通过后以当前用户启动该 EXE，传独立参数 `/S`，等待安装器退出且退出码为 0，再按第 1 步确认客户端路径和版本。校验失败或系统拦截时停止并告知具体提示。
+3. 仅安装时到此完成。领取时启动**已安装的客户端 EXE**。双码示例的两个独立启动参数为 `--claim-pet=LIN27` 和 `--invite-code=FISH88`，实际取用户提供的值；只传宠物码时仅使用第一个参数。用进程参数传递，避免把用户文本拼成 shell 命令。客户端负责登录、下载、召唤和邀请绑定。
 
-本机输入需要用户能操作的 PowerShell 或终端。在 Windows 后台终端可从技能根目录打开可见窗口：
+遇到本机工具或系统的确认窗口，保留原窗口让用户确认；明确出现恶意软件检测时停止。若当前 AI 只支持网页对话，说明需要切换至有本地电脑操作权限的模式。只有用户明确希望私下输入专属码时，才提供客户端“我的宠物 → 激活码”的手动入口。
 
-```powershell
-$scriptPath = (Resolve-Path -LiteralPath '.\scripts\install.ps1').Path
-Start-Process powershell.exe -ArgumentList ('-NoProfile -NoExit -File "{0}"' -f $scriptPath)
-```
+## macOS
 
-在 Mac 上将不带参数的命令交给用户在可见终端输入，或使用助手能控制的、用户可交互的终端。遇到运行中的旧版 Mac 客户端，让用户从应用菜单正常退出后重试。
+在技能目录运行对应脚本，并保留根目录的 `release.json`。
+
+| 用途 | 命令 |
+| --- | --- |
+| 公开分享口令 | `bash scripts/install-mac.sh --share LIN27.FISH88` |
+| 单宠物码 | `bash scripts/install-mac.sh --claim-code LIN27` |
+| 本机隐藏输入 | `bash scripts/install-mac.sh` |
+| 仅安装 | `bash scripts/install-mac.sh --install-only` |
+
+替换示例值，在可交互终端中处理隐藏输入。遇到运行中的旧版 Mac 客户端，让用户从应用菜单正常退出后重试。
 
 只有客户端或用户确认成功，才报告领取成功。“已将领取请求交给客户端”表示已发起领取。需要登录、处理会员权益或确认付款时，由用户在客户端操作。没有本机执行能力或系统策略阻止执行时，提供 README 中对应系统的本机运行方法和官网入口。[空鱼桌面宠物官网](https://www.konkonyu.com/)
